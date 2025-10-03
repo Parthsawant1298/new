@@ -1,0 +1,44 @@
+# FRA Platform - Complete Requirements
+# ===================================
+
+# Core Web Framework
+Flask==2.3.3
+Flask-CORS==4.0.0
+
+# Database
+pymongo==4.6.0
+
+# Data Processing & Analysis
+pandas
+geopandas
+numpy
+
+# Geospatial Libraries
+fiona
+shapely
+pyproj
+
+# Mapping & Visualization
+folium
+
+# Computer Vision & AI
+ultralytics
+opencv-python
+Pillow
+
+# PDF Processing
+PyPDF2==3.0.1
+
+# HTTP Requests
+requests==2.31.0
+
+# OpenAI Integration
+openai
+
+# Utility Libraries
+werkzeug==2.3.7
+
+# Additional Dependencies (if needed)
+# matplotlib
+# seaborn
+# scikit-learn

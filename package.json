@@ -1,0 +1,28 @@
+{
+  "name": "fra",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build --turbopack",
+    "start": "next start",
+    "add-demo-data": "node scripts/add-demo-data.js"
+  },
+  "dependencies": {
+    "@langchain/openai": "^0.6.13",
+    "langchain": "^0.3.34",
+    "leaflet": "^1.9.4",
+    "lucide": "^0.544.0",
+    "lucide-react": "^0.544.0",
+    "mongoose": "^8.18.2",
+    "next": "15.5.3",
+    "pdf-parse": "^1.1.1",
+    "react": "^19.1.0",
+    "react-dom": "19.1.0",
+    "recharts": "^3.2.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "tailwindcss": "^4"
+  }
+}

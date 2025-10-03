@@ -1,0 +1,122 @@
+"use client";
+import React from 'react';
+import { FileText, Map, Cpu, Database, Shield, Users } from 'lucide-react';
+
+export default function StarGlowServices() {
+  const services = [
+    {
+      title: "AI-Powered Document Digitization",
+      icon: FileText,
+      image: "/images/digitization.jpg",
+      iconColor: "green",
+      description: "Advanced OCR and AI processing to digitize legacy FRA forms in multiple languages, ensuring accurate extraction of claimant details and land information."
+    },
+    {
+      title: "FRA Atlas & Spatial Mapping",
+      icon: Map,
+      image: "/images/mapping.jpg",
+      iconColor: "green",
+      description: "Interactive WebGIS platform visualizing FRA claims, potential areas, and granted titles with real-time satellite integration for comprehensive spatial analysis."
+    },
+    {
+      title: "Asset Detection & Monitoring",
+      icon: Cpu,
+      image: "/images/asset.jpg",
+      iconColor: "green",
+      description: "AI-driven analysis of satellite imagery to identify water bodies, agricultural plots, forest resources, and infrastructure in FRA-holding villages."
+    },
+    {
+      title: "Decision Support System",
+      icon: Database,
+      image: "/images/dss.jpg",
+      iconColor: "green",
+      description: "Intelligent system linking FRA patta holders with eligible Central Sector Schemes like PM-KISAN, MGNREGA, and Jal Jeevan Mission for targeted interventions."
+    },
+    {
+      title: "Data Security & Compliance",
+      icon: Shield,
+      image: "/images/security.jpg",
+      iconColor: "green",
+      description: "Secure platform ensuring data privacy, audit trails, and compliance with government regulations for sensitive tribal rights information."
+    },
+    {
+      title: "Stakeholder Collaboration",
+      icon: Users,
+      image: "/images/collaboration.jpg",
+      iconColor: "green",
+      description: "Multi-agency platform enabling collaboration between Ministry of Tribal Affairs, forest departments, and NGOs for effective FRA implementation."
+    }
+  ];
+
+  return (
+    <div className="min-h-screen relative overflow-hidden" style={{backgroundColor: '#FFFFFF'}}>
+      {/* Background Effects */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute top-20 left-10 w-72 h-72 rounded-full blur-3xl" style={{backgroundColor: '#22c55e', opacity: 0.05}}></div>
+        <div className="absolute bottom-20 right-10 w-96 h-96 rounded-full blur-3xl" style={{backgroundColor: '#22c55e', opacity: 0.03}}></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full blur-3xl" style={{backgroundColor: '#22c55e', opacity: 0.02}}></div>
+      </div>
+
+      {/* Services Section */}
+      <section className="relative z-10 py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col items-center text-center gap-3 sm:gap-4 mb-8 sm:mb-10 md:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-2 tracking-tight leading-tight">
+              Key Features of <span style={{color: '#22c55e'}}>Tribal Connect Platform</span>
+            </h2>
+            <p className="text-gray-700 text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed px-4 sm:px-0">
+              Discover the comprehensive AI-powered solutions designed to digitize, map, and enhance Forest Rights Act implementation across India.
+            </p>
+          </div>
+          <div className="grid gap-6 sm:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service, index) => (
+              <div
+                key={service.title}
+                className="group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
+                style={{
+                  border: '1px solid rgba(34, 197, 94, 0.3)',
+                  boxShadow: '0 4px 6px -1px rgba(34, 197, 94, 0.1)',
+                  animation: `fadeInUp 0.6s ease-out ${index * 0.1}s both`
+                }}
+              >
+                <div className="relative h-48 sm:h-56 w-full overflow-hidden">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    onError={(e) => {
+                      e.target.src = "https://images.pexels.com/photos/1179532/pexels-photo-1179532.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1";
+                    }}
+                  />
+                  <div className="absolute inset-0 bg-black/20" />
+                </div>
+                <div className="absolute left-4 sm:left-6 top-4 sm:top-6">
+                  <div 
+                    className="rounded-xl sm:rounded-2xl p-2 sm:p-3 backdrop-blur-sm transition-all duration-300 group-hover:scale-110"
+                    style={{
+                      backgroundColor: 'rgba(34, 197, 94, 0.2)',
+                      border: '1px solid rgba(34, 197, 94, 0.3)'
+                    }}
+                  >
+                    <service.icon 
+                      className="h-5 w-5 sm:h-7 sm:w-7"
+                      style={{color: '#22c55e'}}
+                    />
+                  </div>
+                </div>
+                <div className="p-4 sm:p-6">
+                  <h3 className="text-lg sm:text-xl font-bold text-black transition-all duration-300 mb-2 sm:mb-3">
+                    {service.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                    {service.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
